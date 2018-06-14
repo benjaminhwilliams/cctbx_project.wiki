@@ -1,5 +1,33 @@
 # The problem
 
-Updates in one or two core packages mean that you will likely encounter a number of issues if you try to create a DIALS development build on newer Linux systems.  These problems have particularly come to the fore because Debian releases have latterly shipped with gcc version 6 or 7, which causes problems when trying to build glib as part of the base install.  Specifically, the version of glib that bootstrap.py downloads from the LBL CCI dependencies archive is 2.46, which raises warnings during the build.  Under gcc <=5, these warnings were simply treated as such and did not cause any issue in the build.  Newer versions of gcc interpret the warnings as `Werror` (warning errors) and this causes the build to fall over.  All later stable releases of glib resolve the issue that causes the warnings to be raised in the first place, so possible workarounds to get a working build are either to downgrade gcc or to introduce a more up-to-date glib into the dependencies.
+Updates in one or two core packages common to most Linux distibutions mean that you will likely encounter a number of issues if you try to create a DIALS development build on newer Linux systems.  These problems have particularly come to the fore because Debian releases have latterly shipped with gcc version 6 or 7, which causes problems when trying to build glib as part of the base install.  Specifically, the version of glib that bootstrap.py downloads from the LBL CCI dependencies archive is 2.46, which raises warnings during the build.  Under gcc <=5, these warnings were simply treated as such and did not cause any issue in the build.  Newer versions of gcc interpret the warnings as `Werror` (warning errors) and this causes the build to fall over.  All later stable releases of glib resolve the issue that causes the warnings to be raised in the first place, so possible workarounds to get a working build are either to downgrade gcc or to introduce a more up-to-date glib into the dependencies.
 
-...to be continued...
+There appear also to be problems in various dependencies of wxPython, namely freetype, fontconfig and harfbuzz.  It's not clear why the old versions on the LBL CCI archive are no longer adequate, but an obvious solution is to get up-to-date versions of those packages too.
+
+# The solution
+
+In this fork, I have cooked bootstrap.py and various components of cctbx/libtbx/auto_build/ so as to build with the latest stable versions (as of 2018-06-18) of glib, freetype, fontconfig and harfbuzz.  These introduce various other dependency requirements that can be satisfied with some system-level installations.  More details are given below, but if you're in a hurry and just want a working build, this is what you need to do (this assumes a clean install of Ubuntu 18.04 and hasn't been tested on any other distribution):
+1. Get the system-level dependencies (details of the why and wherefore are below):
+```
+sudo apt-get install build-essential curl python python-pip libmount-dev \
+  libpcre3-dev gperf zlib1g-dev pkg-config xorg-dev libgl1-mesa-dev \
+  libglu1-mesa-dev git subversion libbz2-dev libreadline-dev
+```
+2. Navigate to the directory in which you want to build.
+3. Get the version of bootstrap.py that contains Ben's secret blend of eleven herbs and spices:
+```
+wget https://raw.githubusercontent.com/benjaminhwilliams/cctbx_project/master/libtbx/auto_build/bootstrap.py
+```
+4. Build!  Feel free to use any extra flags (see [the regular DIALS development build instructions](https://dials.github.io/documentation/installation_developer.html)) as usual:
+```
+python bootstrap.py --builder=dials
+```
+5. As usual, it will take a while.  Have a cup of tea.
+6. Change the cctbx_project module directory so that git points to the true cctbx repo.  Of course, we want to be up to date with all the commits there, but we don't want to accidentally push the magic pixie dust in the forked-up libtbx/auto_build/ to pollute the kosher cctbx_project.  This command will do that for you:
+```
+cd modules/cctbx_project/ && \
+  git remote set-url origin git@github.com:cctbx/cctbx_project.git && \
+  git fetch && \
+  git reset --hard origin/master
+```
+7. Enjoy!
