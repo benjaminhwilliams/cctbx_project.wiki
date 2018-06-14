@@ -31,3 +31,7 @@ cd modules/cctbx_project/ && \
   git reset --hard origin/master
 ```
 7. Enjoy!
+
+# Notes on the solution
+
+...to be continued...
