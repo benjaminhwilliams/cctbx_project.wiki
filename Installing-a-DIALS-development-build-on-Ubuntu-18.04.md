@@ -18,7 +18,7 @@ sudo apt-get install build-essential curl python python-pip libmount-dev \
 ```
 wget https://raw.githubusercontent.com/benjaminhwilliams/cctbx_project/master/libtbx/auto_build/bootstrap.py
 ```
-4. Build!  Feel free to use any extra flags (see [the regular DIALS development build instructions](https://dials.github.io/documentation/installation_developer.html)) as usual:
+4. Build!  Feel free to use any extra flags (see [the regular DIALS development build instructions](https://dials.github.io/documentation/installation_developer.html)), just as normal:
 ```
 python bootstrap.py --builder=dials
 ```
