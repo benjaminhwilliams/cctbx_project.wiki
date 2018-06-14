@@ -23,7 +23,7 @@ wget https://raw.githubusercontent.com/benjaminhwilliams/cctbx_project/master/li
 python bootstrap.py --builder=dials
 ```
 5. As usual, it will take a while.  Have a cup of tea.
-6. Change the cctbx_project module directory so that git points to the true cctbx repo.  Of course, we want to be up to date with all the commits there, but we don't want to accidentally push the magic pixie dust in the forked-up libtbx/auto_build/ to pollute the kosher cctbx_project.  This command will do that for you:
+6. Change the cctbx_project module directory so that git points to the true cctbx repo.  Of course, we want to be up to date with all the commits there, but we don't want to accidentally push the magic pixie dust in the forked-up libtbx/auto_build/ and pollute the kosher cctbx_project.  This command will do things nicely for you (thanks Nick D!):
 ```
 cd modules/cctbx_project/ && \
   git remote set-url origin git@github.com:cctbx/cctbx_project.git && \
