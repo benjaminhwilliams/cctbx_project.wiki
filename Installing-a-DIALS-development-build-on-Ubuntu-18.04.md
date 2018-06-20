@@ -107,4 +107,4 @@ Upgrading to Fontconfig from version 2.11.1 to version 2.13.0 seems to require F
 
 ### HarfBuzz version 1.8.1
 
-The above changes appear to be all that is necessary to install a DIALS development build on a clean Ubuntu 18.04 set-up.  However, for fellow DIALS/DLS developer @jmp1985, who was upgrading Ubuntu from the previous 16.04 LTS, the DIALS development build fell over when installing HarfBuzz, so I bumped it from version 1.1.3 to version 1.8.1.  Subsequent testing suggests that this may not have been necessary after all, and may simply have been a case of dependency hysteresis.  For now, I've left it in this fork.
+The above changes appear to be all that is necessary to install a DIALS development build on a clean Ubuntu 18.04 set-up.  However, for fellow DIALS/DLS developer [@jmp1985](https://github.com/jmp1985), who was upgrading Ubuntu from the previous 16.04 LTS, the DIALS development build fell over when installing HarfBuzz, so I bumped it from version 1.1.3 to version 1.8.1.  Subsequent testing suggests that this may not have been necessary after all, and may simply have been a case of dependency hysteresis.  For now, I've left it in this fork.
