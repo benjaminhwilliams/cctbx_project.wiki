@@ -4,7 +4,7 @@ Updates in one or two core packages common to most Linux distibutions mean that 
 
 There appear also to be problems in various dependencies of wxPython, namely freetype, fontconfig and harfbuzz.  It's not clear why the old versions on the LBL CCI archive are no longer adequate, but an obvious solution is to get up-to-date versions of those packages too.
 
-# The solution
+# The stop-gap solution
 
 In this fork, I have cooked bootstrap.py and various components of cctbx/libtbx/auto_build/ so as to build with the latest stable versions (as of 2018-06-18) of glib, freetype, fontconfig and harfbuzz.  These introduce various other dependency requirements that can be satisfied with some system-level installations.  More details are given below, but if you're in a hurry and just want a working build, this is what you need to do (this assumes a clean install of Ubuntu 18.04 and hasn't been tested on any other distribution):
 1. Get the system-level dependencies (details of the why and wherefore are below):
