@@ -1,10 +1,13 @@
-Unless otherwise stated, and in case later edits make it unclear, unqualified first person pronouns refer to Ben Williams (DIALS/Diamond Light Source).
+Unless otherwise stated, and in case later edits make it unclear, unqualified first person pronouns refer to @benjaminhwilliams (DIALS/Diamond Light Source).  Just in case you need someone to blame when these instructions don't work for you...
 
 # The problem
 
 Updates in one or two core packages common to most Linux distibutions mean that you will likely encounter a number of issues if you try to create a DIALS development build on newer Linux systems.  These problems have particularly come to the fore because Debian releases have latterly shipped with gcc version 6 or 7, which causes problems when trying to build GLib as part of the base install.  Specifically, the version of GLib that bootstrap.py downloads from the LBL CCI dependencies archive is 2.46, which raises warnings during the build.  Under gcc <=5, these warnings were simply treated as such and did not cause any issue in the build.  Newer versions of gcc interpret the warnings as `Werror` (warning errors) and this causes the build to fall over.  All later stable releases of GLib resolve the issue that causes the warnings to be raised in the first place, so possible workarounds to get a working build are either to downgrade gcc or to introduce a more up-to-date GLib into the dependencies.
 
-There appear also to be problems in various dependencies of wxPython, namely FreeType, Fontconfig and HarfBuzz.  It's not clear why the old versions on the LBL CCI archive are no longer adequate, but an obvious solution is to get up-to-date versions of those packages too.
+~~There appear also to be problems in various dependencies of wxPython, namely FreeType and Fontconfig (and possibly HarfBuzz?).  It's not clear why the old versions on the LBL CCI archive are no longer adequate, but an obvious solution is to get up-to-date versions of those packages too.~~
+
+These issues were previously identified by @ndevenish and raised as cctbx/cctbx_project#85.  To quote from that issue,
+>`fontconfig` also fails; `glibc` `2.25` included some new macro specifications which broke `fontconfig`. These were fixed [here](https://cgit.freedesktop.org/fontconfig/commit/?id=1ab5258f7c2abfafcd63a760ca08bf93591912da) - for `2.12.2`, released in March this year. We're still using `2.11.1` from 2014. This upgrade isn't so simple - there seems to have been an introduced build-time dependency on [gperf](https://www.gnu.org/software/gperf/), and we do some other patching so that would probably need to be updated.
 
 # The stop-gap solution
 
@@ -94,5 +97,10 @@ To overcome the gcc `Werror` issue, it is necessary to use GLib version 2.48 or 
 
 ### Fontconfig version 2.13.0
 
+See cctbx/cctbx_project#85 and the notes above.  Upgrading to Fontconfig from version 2.11.1 to version 2.13.0 seems to require FreeType to be upgraded too.  Again, I've opted for the latest stable version, which takes us from 2.6.3 to 2.9.1.
 
-... to be continued...
+Fontconfig versions 2.12.2 and newer introduce a build-time dependency on GNU gperf.  For now, the workaround has been to install this with `apt-get` (in step 1 above).  A longer term solution probably requires this package to be included in the DIALS development build.
+
+### HarfBuzz version 1.8.1
+
+The above changes appear to be all that is necessary to install a DIALS development build on a clean Ubuntu 18.04 set-up.  However, for fellow DIALS/DLS developer @jmp1985, who was upgrading Ubuntu from the previous 16.04 LTS, the DIALS development build fell over when installing HarfBuzz, so I bumped it from version 1.1.3 to version 1.8.1.  Subsequent testing suggests that this may not have been necessary after all, and may simply have been a case of dependency hysteresis.  For now, I've left it in this fork.
