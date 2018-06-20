@@ -97,9 +97,13 @@ To overcome the gcc `Werror` issue, it is necessary to use GLib version 2.48 or 
 
 ### Fontconfig version 2.13.0
 
-See cctbx/cctbx_project#85 and the notes above.  Upgrading to Fontconfig from version 2.11.1 to version 2.13.0 seems to require FreeType to be upgraded too.  Again, I've opted for the latest stable version, which takes us from 2.6.3 to 2.9.1.
+See cctbx/cctbx_project#85 and the notes above.
 
 Fontconfig versions 2.12.2 and newer introduce a build-time dependency on GNU gperf.  For now, the workaround has been to install this with `apt-get` (in step 1 above).  A longer term solution probably requires this package to be included in the DIALS development build.
+
+### FreeType version 2.9.1
+
+Upgrading to Fontconfig from version 2.11.1 to version 2.13.0 seems to require FreeType to be upgraded too.  Again, I've opted for the latest stable version, which takes us from 2.6.3 to 2.9.1.
 
 ### HarfBuzz version 1.8.1
 
