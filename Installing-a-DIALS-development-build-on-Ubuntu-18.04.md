@@ -55,4 +55,33 @@ sudo apt-get install build-essential curl python python-pip libmount-dev \
 
 # Notes on the solution
 
-...to be continued...
+## Explanation of packages installed with `apt-get`
+
+The following packages have been prerequisites of a DIALS development build on Ubuntu since before the latest Long Term Support (LTS) release.  Here, they are listed with the reason for the dependency (thanks again to Nick D):
+
+| Package          | Supports                     |
+|------------------|------------------------------|
+| curl/this        | `bootstrap.py`               |
+| pkg-config       | glib/libffi                  |
+| xorg-dev         | XRender (for render package) |
+| libgl1-mesa-dev  | wxPython                     |
+| libglu1-mesa-dev | wxPython                     |
+| libbz2-dev       | Python bz2 support           |
+| libreadline-dev  | Python line niceties         |
+| zlib1g-dev       | Python zip support           |
+
+libreadline-dev is technically not required, but Python's interpreter is really annoying without it.
+
+The three new packages introduced in this guide are listed below, with the packages that require them:
+
+| Package      | Supports                    |
+|--------------|-----------------------------|
+| libmount-dev | glib (newer versions)       |
+| libpcre3-dev | glib (newer versions)       |
+| gperf        | fontconfig (newer versions) |
+
+An explanation of the need for newer versions of the glib and fontconfig packages, and of the harfbuzz and freetype packages, follows.
+
+## Updated packages in the build — why?
+
+... to be continued...
