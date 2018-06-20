@@ -1,4 +1,4 @@
-Unless otherwise stated, and in case later edits make it unclear, unqualified first person pronouns refer to @benjaminhwilliams (DIALS/Diamond Light Source).  Just in case you need someone to blame when these instructions don't work for you...
+Unless otherwise stated, and in case later edits make it unclear, unqualified first person pronouns refer to [@benjaminhwilliams](https://github.com/benjaminhwilliams) (DIALS/Diamond Light Source).  Just in case you need someone to blame when these instructions don't work for you...
 
 # The problem
 
@@ -6,7 +6,7 @@ Updates in one or two core packages common to most Linux distibutions mean that 
 
 ~~There appear also to be problems in various dependencies of wxPython, namely FreeType and Fontconfig (and possibly HarfBuzz?).  It's not clear why the old versions on the LBL CCI archive are no longer adequate, but an obvious solution is to get up-to-date versions of those packages too.~~
 
-These issues were previously identified by @ndevenish and raised as cctbx/cctbx_project#85.  To quote from that issue,
+These issues were previously identified by [@ndevenish](https://github.com/ndevenish) and raised as [cctbx/cctbx_project issue #85](https://github.com/cctbx/cctbx_project/issues/85).  To quote from that issue,
 >`fontconfig` also fails; `glibc` `2.25` included some new macro specifications which broke `fontconfig`. These were fixed [here](https://cgit.freedesktop.org/fontconfig/commit/?id=1ab5258f7c2abfafcd63a760ca08bf93591912da) - for `2.12.2`, released in March this year. We're still using `2.11.1` from 2014. This upgrade isn't so simple - there seems to have been an introduced build-time dependency on [gperf](https://www.gnu.org/software/gperf/), and we do some other patching so that would probably need to be updated.
 
 # The stop-gap solution
