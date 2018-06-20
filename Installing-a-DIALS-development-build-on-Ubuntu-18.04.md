@@ -62,7 +62,7 @@ The following packages have been prerequisites of a DIALS development build on U
 | Package          | Supports                     |
 |------------------|------------------------------|
 | curl/this        | `bootstrap.py`               |
-| pkg-config       | GLib/libffi                  |
+| pkg-config       | GLib/libffi & fontconfig     |
 | xorg-dev         | XRender (for render package) |
 | libgl1-mesa-dev  | wxPython                     |
 | libglu1-mesa-dev | wxPython                     |
@@ -82,8 +82,15 @@ The three new packages introduced in this guide are listed below, with the packa
 
 An explanation of the need for newer versions of the GLib and Fontconfig packages, and of the HarfBuzz and FreeType packages, follows.
 
-## Updated packages in the build — why?
+## Updated packages in the build — what and why?
 
-To overcome the gcc `Werror` issue, it is necessary to use GLib version 2.48 or higher (just one stable release above what the `bootstrap.py` apparatus uses currently — GLib uses the old-school Linux even = stable/odd = development release numbering).  In the interest of minimising dependency hell, and in a desperate rush to get a working build on Ubuntu 18.04, I've bumped GLib to the latest stable version (2.56.1) in the `bootstrap.py` apparatus of this fork, rather than the more conservative approach of moving to version 2.48.  Unfortunately, this introduces a new dependency on libmount (as of GLib version 2.49.5, see the [GLib release notes](https://github.com/GNOME/glib/blob/0b9cdf07f74c27f27670550844d0374ce2fa0bd6/NEWS#L942)).  Also, as of GLib version 2.47.5, the system version of PCRE is used by default (again, see the [GLib release notes](https://github.com/GNOME/glib/blob/0b9cdf07f74c27f27670550844d0374ce2fa0bd6/NEWS#L1265)), instead of GLib's built-in PCRE.  For this reason, I have included libpcre3-dev, to provide a suitable system version.  An alternative would be to configure GLib with `--with-pcre=internal` when building it.
+### GLib version 2.56.1
+
+To overcome the gcc `Werror` issue, it is necessary to use GLib version 2.48 or higher, rather than the currently-used 2.46.2 (i.e. just one stable release above what the `bootstrap.py` apparatus currently uses — GLib uses the old-school Linux even = stable/odd = development release numbering).  In the interest of minimising dependency hell, and in a desperate rush to get a working build on Ubuntu 18.04, I've bumped GLib to the latest stable version (2.56.1) in the `bootstrap.py` apparatus of this fork, rather than the more conservative approach of moving to version 2.48.  Two things to note:
+1. Unfortunately, this introduces a new dependency on libmount (as of GLib version 2.49.5, see the [GLib release notes](https://github.com/GNOME/glib/blob/0b9cdf07f74c27f27670550844d0374ce2fa0bd6/NEWS#L942)).  An alternative would be to configure GLib with the option `--disable-libmount`.
+2. As of GLib version 2.47.5, the system version of PCRE is used by default, instead of GLib's built-in PCRE (again, see the [GLib release notes](https://github.com/GNOME/glib/blob/0b9cdf07f74c27f27670550844d0374ce2fa0bd6/NEWS#L1265)).  For this reason, I have included libpcre3-dev, to provide a suitable system version.  An alternative would be to configure GLib with `--with-pcre=internal` when building it.
+
+### Fontconfig version 2.13.0
+
 
 ... to be continued...
