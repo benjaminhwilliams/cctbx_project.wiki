@@ -1,3 +1,5 @@
+Unless otherwise stated, and in case later edits make it unclear, unqualified first person pronouns refer to Ben Williams (DIALS/Diamond Light Source).
+
 # The problem
 
 Updates in one or two core packages common to most Linux distibutions mean that you will likely encounter a number of issues if you try to create a DIALS development build on newer Linux systems.  These problems have particularly come to the fore because Debian releases have latterly shipped with gcc version 6 or 7, which causes problems when trying to build GLib as part of the base install.  Specifically, the version of GLib that bootstrap.py downloads from the LBL CCI dependencies archive is 2.46, which raises warnings during the build.  Under gcc <=5, these warnings were simply treated as such and did not cause any issue in the build.  Newer versions of gcc interpret the warnings as `Werror` (warning errors) and this causes the build to fall over.  All later stable releases of GLib resolve the issue that causes the warnings to be raised in the first place, so possible workarounds to get a working build are either to downgrade gcc or to introduce a more up-to-date GLib into the dependencies.
