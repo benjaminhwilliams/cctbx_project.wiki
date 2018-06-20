@@ -18,9 +18,9 @@ sudo apt-get install build-essential curl python python-pip libmount-dev \
 ```
 wget https://raw.githubusercontent.com/benjaminhwilliams/cctbx_project/master/libtbx/auto_build/bootstrap.py
 ```
-4. Build!  Feel free to use any extra flags (see [the regular DIALS development build instructions](https://dials.github.io/documentation/installation_developer.html)), just as normal:
+4. Build the base.  Feel free to use any extra flags (see [the regular DIALS development build instructions](https://dials.github.io/documentation/installation_developer.html)), just as normal:
 ```
-python bootstrap.py --builder=dials
+python bootstrap.py --builder=dials base
 ```
 5. As usual, it will take a while.  Have a cup of tea.
 6. Change the cctbx_project module directory so that git points to the true cctbx repo.  Of course, we want to be up to date with all the commits there, but we don't want to accidentally push the magic pixie dust in the forked-up libtbx/auto_build/ and pollute the kosher cctbx_project.  This command will do things nicely for you (thanks Nick D!):
@@ -30,7 +30,28 @@ cd modules/cctbx_project/ && \
   git fetch && \
   git reset --hard origin/master
 ```
-7. Enjoy!
+7. Build the rest!  As above, use any extra flags you fancy.
+```
+python bootstrap.py --builder=dials hot update build
+```
+8. Again, it will take a little while.  Time for another cuppa!  Isn't this fun?
+9. (¿Share and?) enjoy!
+
+## All in one command
+
+Feeling confident?  Here are all the above commands strung together with `&&`s into one great big mess you can copy and paste in a fire-and-forget frenzy of tea-drinking (or, better still, tidy up into a shell script):
+```
+sudo apt-get install build-essential curl python python-pip libmount-dev \
+    libpcre3-dev gperf zlib1g-dev pkg-config xorg-dev libgl1-mesa-dev \
+    libglu1-mesa-dev git subversion libbz2-dev libreadline-dev && \
+  wget https://raw.githubusercontent.com/benjaminhwilliams/cctbx_project/master/libtbx/auto_build/bootstrap.py && \
+  python bootstrap.py --builder=dials base && \
+  cd modules/cctbx_project/ && \
+  git remote set-url origin git@github.com:cctbx/cctbx_project.git && \
+  git fetch && \
+  git reset --hard origin/master && \
+  python bootstrap.py --builder=dials hot update build
+```
 
 # Notes on the solution
 
