@@ -70,7 +70,7 @@ The following packages have been prerequisites of a DIALS development build on U
 | libreadline-dev  | Python line niceties         |
 | zlib1g-dev       | Python zip support           |
 
-libreadline-dev is technically not required, but Python's interpreter is really annoying without it.
+libreadline-dev is technically not required, but it makes Python's interpreter more legible.
 
 The three new packages introduced in this guide are listed below, with the packages that require them:
 
