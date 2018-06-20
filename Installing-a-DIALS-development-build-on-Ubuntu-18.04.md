@@ -1,12 +1,12 @@
 # The problem
 
-Updates in one or two core packages common to most Linux distibutions mean that you will likely encounter a number of issues if you try to create a DIALS development build on newer Linux systems.  These problems have particularly come to the fore because Debian releases have latterly shipped with gcc version 6 or 7, which causes problems when trying to build glib as part of the base install.  Specifically, the version of glib that bootstrap.py downloads from the LBL CCI dependencies archive is 2.46, which raises warnings during the build.  Under gcc <=5, these warnings were simply treated as such and did not cause any issue in the build.  Newer versions of gcc interpret the warnings as `Werror` (warning errors) and this causes the build to fall over.  All later stable releases of glib resolve the issue that causes the warnings to be raised in the first place, so possible workarounds to get a working build are either to downgrade gcc or to introduce a more up-to-date glib into the dependencies.
+Updates in one or two core packages common to most Linux distibutions mean that you will likely encounter a number of issues if you try to create a DIALS development build on newer Linux systems.  These problems have particularly come to the fore because Debian releases have latterly shipped with gcc version 6 or 7, which causes problems when trying to build GLib as part of the base install.  Specifically, the version of GLib that bootstrap.py downloads from the LBL CCI dependencies archive is 2.46, which raises warnings during the build.  Under gcc <=5, these warnings were simply treated as such and did not cause any issue in the build.  Newer versions of gcc interpret the warnings as `Werror` (warning errors) and this causes the build to fall over.  All later stable releases of GLib resolve the issue that causes the warnings to be raised in the first place, so possible workarounds to get a working build are either to downgrade gcc or to introduce a more up-to-date GLib into the dependencies.
 
-There appear also to be problems in various dependencies of wxPython, namely freetype, fontconfig and harfbuzz.  It's not clear why the old versions on the LBL CCI archive are no longer adequate, but an obvious solution is to get up-to-date versions of those packages too.
+There appear also to be problems in various dependencies of wxPython, namely FreeType, Fontconfig and HarfBuzz.  It's not clear why the old versions on the LBL CCI archive are no longer adequate, but an obvious solution is to get up-to-date versions of those packages too.
 
 # The stop-gap solution
 
-In this fork, I have cooked bootstrap.py and various components of cctbx/libtbx/auto_build/ so as to build with the latest stable versions (as of 2018-06-18) of glib, freetype, fontconfig and harfbuzz.  These introduce various other dependency requirements that can be satisfied with some system-level installations.  More details are given below, but if you're in a hurry and just want a working build, this is what you need to do (this assumes a clean install of Ubuntu 18.04 and hasn't been tested on any other distribution):
+In this fork, I have cooked bootstrap.py and various components of cctbx/libtbx/auto_build/ so as to build with the latest stable versions (as of 2018-06-18) of GLib, FreeType, Fontconfig and HarfBuzz.  These introduce various other dependency requirements that can be satisfied with some system-level installations.  More details are given below, but if you're in a hurry and just want a working build, this is what you need to do (this assumes a clean install of Ubuntu 18.04 and hasn't been tested on any other distribution):
 1. Get the system-level dependencies (details of the why and wherefore are below):
 ```
 sudo apt-get install build-essential curl python python-pip libmount-dev \
@@ -62,7 +62,7 @@ The following packages have been prerequisites of a DIALS development build on U
 | Package          | Supports                     |
 |------------------|------------------------------|
 | curl/this        | `bootstrap.py`               |
-| pkg-config       | glib/libffi                  |
+| pkg-config       | GLib/libffi                  |
 | xorg-dev         | XRender (for render package) |
 | libgl1-mesa-dev  | wxPython                     |
 | libglu1-mesa-dev | wxPython                     |
@@ -76,12 +76,14 @@ The three new packages introduced in this guide are listed below, with the packa
 
 | Package      | Supports                    |
 |--------------|-----------------------------|
-| libmount-dev | glib (newer versions)       |
-| libpcre3-dev | glib (newer versions)       |
-| gperf        | fontconfig (newer versions) |
+| libmount-dev | GLib (newer versions)       |
+| libpcre3-dev | GLib (newer versions)       |
+| gperf        | Fontconfig (newer versions) |
 
-An explanation of the need for newer versions of the glib and fontconfig packages, and of the harfbuzz and freetype packages, follows.
+An explanation of the need for newer versions of the GLib and Fontconfig packages, and of the HarfBuzz and FreeType packages, follows.
 
 ## Updated packages in the build — why?
+
+To overcome the gcc `Werror` issue, it is necessary to use GLib version 2.48 or higher (just one stable release above what the `bootstrap.py` apparatus uses currently — GLib uses the old-school Linux even = stable/odd = development release numbering).  In the interest of minimising dependency hell, and in a desperate rush to get a working build on Ubuntu 18.04, I've bumped GLib to the latest stable version (2.56.1) in the `bootstrap.py` apparatus of this fork, rather than the more conservative approach of moving to version 2.48.  Unfortunately, this introduces a new dependency on libmount (as of GLib version 2.49.5, see the [GLib release notes](https://github.com/GNOME/glib/blob/0b9cdf07f74c27f27670550844d0374ce2fa0bd6/NEWS#L942)).  Also, as of GLib version 2.47.5, the system version of PCRE is used by default (again, see the [GLib release notes](https://github.com/GNOME/glib/blob/0b9cdf07f74c27f27670550844d0374ce2fa0bd6/NEWS#L1265)), instead of GLib's built-in PCRE.  For this reason, I have included libpcre3-dev, to provide a suitable system version.  An alternative would be to configure GLib with `--with-pcre=internal` when building it.
 
 ... to be continued...
