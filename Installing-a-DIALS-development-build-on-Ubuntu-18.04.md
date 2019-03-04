@@ -57,7 +57,8 @@ sudo apt-get install build-essential curl python python-pip libmount-dev \
   git remote set-url origin git@github.com:cctbx/cctbx_project.git && \
   git fetch && \
   git reset --hard origin/master && \
-  python bootstrap.py --builder=dials hot update build
+  cd ../.. && \
+  python modules/cctbx_project/libtbx/auto_build/bootstrap.py --builder=dials hot update build
 ```
 
 # Notes on the solution
