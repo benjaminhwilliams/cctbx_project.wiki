@@ -49,7 +49,8 @@ Feeling confident?  Here are all the above commands strung together with `&&`s i
 ```
 sudo apt-get install build-essential curl python python-pip libmount-dev \
     libpcre3-dev gperf zlib1g-dev pkg-config xorg-dev libgl1-mesa-dev \
-    libglu1-mesa-dev git subversion libbz2-dev libreadline-dev && \
+    libglu1-mesa-dev git subversion libbz2-dev libreadline-dev libsqlite3-dev \
+    libtiff5-dev && \
   wget https://raw.githubusercontent.com/benjaminhwilliams/cctbx_project/master/libtbx/auto_build/bootstrap.py && \
   python bootstrap.py --builder=dials base && \
   cd modules/cctbx_project/ && \
