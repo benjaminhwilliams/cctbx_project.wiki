@@ -24,6 +24,12 @@ sudo apt-get install build-essential curl python python-pip libmount-dev \
 ```
 wget https://raw.githubusercontent.com/benjaminhwilliams/cctbx_project/master/libtbx/auto_build/bootstrap.py
 ```
+Also, note that if you already have a cctbx_project repo in `modules/cctbx_project`, you'll need to make sure that it's pointing to this fork to start with:
+```
+git remote set-url origin git@github.com:benjaminhwilliams/cctbx_project.git && \
+  git fetch && \
+  git reset --hard origin/master
+```
 4. Build the base.  Feel free to use any extra flags (see [the regular DIALS development build instructions](https://dials.github.io/documentation/installation_developer.html)), just as normal:
 ```
 python bootstrap.py --builder=dials base
