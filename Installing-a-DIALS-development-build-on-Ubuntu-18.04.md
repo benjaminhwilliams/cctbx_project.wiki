@@ -16,7 +16,8 @@ In this fork, I have cooked `bootstrap.py` and various components of `libtbx/aut
 ```
 sudo apt-get install build-essential curl python python-pip libmount-dev \
   libpcre3-dev gperf zlib1g-dev pkg-config xorg-dev libgl1-mesa-dev \
-  libglu1-mesa-dev git subversion libbz2-dev libreadline-dev libsqlite3-dev
+  libglu1-mesa-dev git subversion libbz2-dev libreadline-dev libsqlite3-dev \
+  libtiff5-dev
 ```
 2. Navigate to the directory in which you want to build.
 3. Get the version of `bootstrap.py` that contains Ben's secret blend of eleven herbs and spices:
@@ -71,10 +72,11 @@ The following packages have been prerequisites of a DIALS development build on U
 | `xorg-dev`           | XRender (for Render package) |
 | `libgl1-mesa-dev`    | wxPython                     |
 | `libglu1-mesa-dev`   | wxPython                     |
-| `libsqlite3-dev`     | Python SQLite support       |
+| `libsqlite3-dev`     | Python SQLite support        |
 | `libbz2-dev`         | Python BZ2 support           |
 | `libreadline-dev`    | Python line niceties         |
 | `zlib1g-dev`         | Python zip support           |
+| `libtiff5-dev`       | dxtbx TIFF file reader       |
 
 `libreadline-dev` is technically not required, but it makes Python's interpreter more legible.
 
